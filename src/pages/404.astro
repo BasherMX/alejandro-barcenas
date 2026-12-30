@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout title="Página no encontrada | Alejandro Bárcenas" description="La página solicitada no existe.">
+  <Navbar />
+  <main id="main-content" class="not-found">
+    <div class="container">
+      <span>404</span>
+      <h1>Esta página se fue por otro camino.</h1>
+      <p>Regresa al inicio y continúa explorando la información disponible.</p>
+      <a class="btn btn-primary" href="/alejandro-barcenas/">Volver al inicio</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .not-found { min-height: 68vh; display: grid; place-items: center; padding: 150px 0 80px; text-align: center; background: var(--paper); }
+  .container { display: flex; flex-direction: column; align-items: center; }
+  span { color: var(--blue); font-size: 14px; font-weight: 900; letter-spacing: .16em; }
+  h1 { max-width: 760px; margin: 14px 0; font-size: clamp(44px, 8vw, 78px); line-height: .96; letter-spacing: -.05em; }
+  p { margin: 0 0 28px; color: var(--muted); }
+</style>

@@ -1,0 +1,1032 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { GraduationCap, ShieldCheck, TrendingUp, Users } from '@lucide/astro';
+import { causes, gallery, media, news } from '../data/site';
+
+const baseUrl = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${baseUrl}${path.replace(/^\/+/, '')}`;
+const newsWithBase = news.map((item) => ({ ...item, image: withBase(item.image) }));
+---
+<BaseLayout>
+  <Navbar />
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <img class="hero-photo" src={withBase(media.hero.src)} alt={media.hero.alt} loading="eager" decoding="async" />
+      <div class="hero-wash"></div>
+      <div class="container hero-content">
+        <div class="hero-strokes" aria-hidden="true">
+          <span></span><span></span>
+        </div>
+        <h1>
+          Sigamos<br />
+          construyendo<br />
+          <span class="script-accent hero-script">juntos</span>
+        </h1>
+        <p class="hero-intro">
+          Una comunidad más fuerte, con más oportunidades y un mejor futuro.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#quien-soy">Conoce más <span aria-hidden="true">→</span></a>
+          <a class="scroll-cue" href="#quien-soy" aria-label="Deslizar hacia abajo">
+            <span class="cue-dot"></span>
+            <span>Desliza</span>
+          </a>
+        </div>
+        <a class="mobile-down-cue" href="#quien-soy" aria-label="Bajar a Quién soy">↓</a>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,74 L1440,18 L1440,90 L0,90 Z" fill="#ffffff" />
+        <path d="M1020,34 L1440,18 L1440,28 L1020,39 Z" fill="#1264F5" />
+      </svg>
+    </section>
+
+    <!-- QUIÉN SOY -->
+    <section id="quien-soy" class="section about">
+      <div class="container split-grid">
+        <div class="about-copy reveal">
+          <span class="pill-tag">¿Quién soy?</span>
+          <h2 class="section-title">Alejandro<br />Bárcenas</h2>
+          <p class="about-lead">
+            Soy un joven comprometido con nuestra gente, con sus ideas y con el progreso de nuestra comunidad.
+          </p>
+          <p class="script-quote">
+            Creo en el trabajo, en la unión y en la fuerza de nuestra gente.
+          </p>
+          <a class="btn btn-outline" href="#mi-trabajo">Conoce mi trayectoria <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="about-visual reveal">
+          <div class="burst-rays burst-top-right" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="tilted-frame frame-right">
+            <img src={withBase(media.portrait.src)} alt={media.portrait.alt} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIS CAUSAS (DARK NAVY BAND) -->
+    <section id="causas" class="section causes-band">
+      <svg class="wave-top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,48 L1440,0 L0,0 Z" fill="#ffffff" />
+      </svg>
+      <div class="container split-grid causes-grid">
+        <div class="causes-copy reveal">
+          <span class="pill-tag pill-tag-dark">Mis causas</span>
+          <h2 class="section-title text-white">Por una comunidad con más oportunidades</h2>
+          <p class="causes-desc">
+            Trabajo por una ciudad donde todas y todos podamos desarrollarnos, estudiar, trabajar y vivir mejor.
+          </p>
+          <div class="causes-icons">
+            {causes.map((cause) => (
+              <div class="cause-item">
+                <div class="cause-icon-circle" aria-hidden="true">
+                  {cause.icon === 'graduation' && <GraduationCap size={20} />}
+                  {cause.icon === 'trending' && <TrendingUp size={20} />}
+                  {cause.icon === 'shield' && <ShieldCheck size={20} />}
+                  {cause.icon === 'users' && <Users size={20} />}
+                </div>
+                <span>{cause.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="causes-visual reveal">
+          <div class="tilted-frame frame-left">
+            <img src={withBase(media.causes.src)} alt={media.causes.alt} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+      <svg class="wave-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 L1440,12 L1440,60 Z" fill="#ffffff" />
+      </svg>
+    </section>
+
+    <!-- EN LA COMUNIDAD (COLLAGE) -->
+    <section id="comunidad" class="section community">
+      <div class="container split-grid">
+        <div class="community-copy reveal">
+          <span class="pill-tag">En la comunidad</span>
+          <h2 class="section-title">Porque juntos logramos más</h2>
+          <p class="about-lead">
+            Gracias por su confianza y por ser parte de este gran equipo.
+          </p>
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-lightbox-src={withBase(gallery[0].src)}
+            data-lightbox-alt={gallery[0].alt}
+            data-lightbox-caption={gallery[0].caption}
+          >
+            Ver más fotos <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="collage-wrap reveal">
+          <div class="burst-rays burst-top-right" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="collage">
+            {gallery.map((item, i) => (
+              <button
+                class={`collage-card collage-card-${i + 1}`}
+                type="button"
+                data-lightbox-src={withBase(item.src)}
+                data-lightbox-alt={item.alt}
+                data-lightbox-caption={item.caption}
+                aria-label={`Ampliar: ${item.caption}`}
+              >
+                <img src={withBase(item.src)} alt={item.alt} loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MI TRABAJO + STATS STRIP -->
+    <section id="mi-trabajo" class="section work">
+      <div class="container">
+        <div class="split-grid work-grid">
+          <div class="work-copy reveal">
+            <span class="pill-tag">Mi trabajo</span>
+            <h2 class="section-title">Acciones que impulsan el cambio</h2>
+            <p class="about-lead">
+              Desde mi trinchera, he trabajado para escuchar, gestionar y sumar soluciones.
+            </p>
+            <a class="btn btn-outline" href="#noticias">Conoce más <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="work-visual reveal">
+            <div class="burst-rays burst-top-right" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="work-frame">
+              <img src={withBase(media.work.src)} alt={media.work.alt} loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICIAS (DARK NAVY BAND) -->
+    <section id="noticias" class="section news-band">
+      <div class="container split-grid news-grid-layout">
+        <div class="news-copy reveal">
+          <span class="pill-tag pill-tag-dark">Noticias</span>
+          <h2 class="section-title text-white">Entérate de lo último</h2>
+          <p class="causes-desc">
+            Mantente al día con nuestras actividades, propuestas y más.
+          </p>
+          <a class="btn btn-outline-light" href={`${baseUrl}noticias/`}>
+            Ver todas las noticias <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="news-feature reveal">
+          <div class="news-card-tilted">
+            <div class="news-card-img">
+              <img id="featured-news-img" src={withBase(news[0].image)} alt={news[0].alt} loading="lazy" decoding="async" />
+            </div>
+            <div class="news-card-body">
+              <time id="featured-news-date">{news[0].date}</time>
+              <h3><a id="featured-news-link" href={`${baseUrl}noticias/${news[0].slug}/`}>{news[0].title}</a></h3>
+            </div>
+          </div>
+          <div class="news-dots" aria-label="Cambiar noticia destacada">
+            {news.map((item, idx) => (
+              <button
+                type="button"
+                class={`news-dot ${idx === 0 ? 'is-active' : ''}`}
+                data-news-index={idx}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                aria-label={`Ver noticia ${idx + 1}: ${item.title}`}
+              ></button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER CTA AZUL -->
+    <section class="cta-banner">
+      <div class="cta-beam" aria-hidden="true"></div>
+      <div class="cta-cathedral-wrap" aria-hidden="true">
+        <img class="cta-cathedral-img" src={withBase(media.cathedral.src)} alt="" loading="lazy" decoding="async" />
+        <div class="cta-cathedral-tint"></div>
+      </div>
+
+      <div class="container cta-inner reveal">
+        <div class="cta-headline-wrap">
+          <h2>
+            Sigamos<br />
+            construyendo<br />
+            <span class="script-accent cta-script">juntos</span>
+          </h2>
+          <svg class="cta-plane-trail" width="210" height="120" viewBox="0 0 210 120" fill="none" aria-hidden="true">
+            <path d="M6 94C64 96 112 72 136 42" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round" />
+            <path d="M196 10L138 34L158 42L184 22L164 46L179 58L196 10Z" stroke="rgba(255,255,255,0.92)" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <a class="btn btn-light cta-btn" href="#contacto">Contáctame <span aria-hidden="true">→</span></a>
+      </div>
+
+      <svg class="cta-bottom-curve" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 C480,28 960,28 1440,0 L1440,28 L0,28 Z" fill="#071b3d" />
+      </svg>
+    </section>
+
+    <dialog id="gallery-lightbox" class="lightbox" aria-label="Vista ampliada de galería">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" type="button" aria-label="Cerrar imagen">✕</button>
+        <img id="lightbox-img" src="" alt="" />
+        <p id="lightbox-caption"></p>
+      </div>
+    </dialog>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script define:vars={{ news: newsWithBase }}>
+  window.__SITE_NEWS__ = news;
+</script>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    {
+      desktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+      mobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+    },
+    (context) => {
+      const { desktop } = context.conditions as { desktop: boolean; mobile: boolean };
+
+      // 1. Entrada del Hero
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .from('.hero-strokes span', { scaleY: 0, opacity: 0, duration: 0.45, stagger: 0.08, transformOrigin: 'bottom' })
+        .from('.hero h1', { y: 34, opacity: 0, duration: 0.85 }, '-=0.25')
+        .from('.hero-script', { y: 18, opacity: 0, duration: 0.65 }, '-=0.5')
+        .from('.hero-intro, .hero-actions, .mobile-down-cue', { y: 20, opacity: 0, duration: 0.7, stagger: 0.1 }, '-=0.45');
+
+      // 2. Parallax continuo del Hero (scrub: 0.8)
+      gsap.to('.hero-photo', {
+        yPercent: desktop ? 9 : 5,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 },
+      });
+
+      // 3. Revelados direccionales escalonados en columnas de texto (patrón AOS en GSAP)
+      gsap.utils.toArray<HTMLElement>('.about-copy, .causes-copy, .community-copy, .work-copy, .news-copy').forEach((copy) => {
+        const children = Array.from(copy.children);
+        gsap.from(children, {
+          x: desktop ? -32 : 0,
+          y: desktop ? 0 : 22,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: copy, start: 'top 86%', once: true },
+        });
+      });
+
+      // 4. Bloques visuales derechos con entrada direccional
+      gsap.utils.toArray<HTMLElement>('.about-visual, .causes-visual, .work-visual, .news-feature').forEach((visual) => {
+        gsap.from(visual, {
+          x: desktop ? 34 : 0,
+          y: desktop ? 0 : 24,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: visual, start: 'top 86%', once: true },
+        });
+      });
+
+      // 5. Cascada de íconos en Mis causas y tarjetas del collage comunitario
+      gsap.from('.cause-item', {
+        y: 18,
+        scale: 0.96,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.causes-icons', start: 'top 88%', once: true },
+      });
+
+      gsap.from('.collage-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.collage', start: 'top 86%', once: true },
+      });
+
+      // 6. Micro-expansión de rayos azules
+      gsap.utils.toArray<HTMLElement>('.burst-rays').forEach((rays) => {
+        gsap.from(rays.querySelectorAll('span'), {
+          scaleY: 0,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.07,
+          transformOrigin: 'bottom',
+          ease: 'back.out(1.6)',
+          scrollTrigger: { trigger: rays, start: 'top 88%', once: true },
+        });
+      });
+
+      // 7. Profundidad continua con scrub: 0.8 en marcos fotográficos (solo escritorio)
+      if (desktop) {
+        gsap.utils.toArray<HTMLElement>('.tilted-frame, .work-frame').forEach((frame) => {
+          gsap.fromTo(
+            frame,
+            { y: -14 },
+            {
+              y: 14,
+              ease: 'none',
+              scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+            }
+          );
+        });
+      }
+
+      // 8. Banner CTA: vuelo del avión de papel y catedral vinculados al scroll (patrón sithec.com.mx)
+      gsap.from('.cta-inner > *', {
+        y: 24,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.cta-banner', start: 'top 84%', once: true },
+      });
+
+      gsap.fromTo(
+        '.cta-plane-trail',
+        { x: desktop ? -28 : -14, y: 18, rotation: -8, autoAlpha: 0.35 },
+        {
+          x: desktop ? 22 : 10,
+          y: -14,
+          rotation: 4,
+          autoAlpha: 1,
+          ease: 'sine.out',
+          scrollTrigger: { trigger: '.cta-banner', start: 'top bottom', end: 'center center', scrub: 0.8 },
+        }
+      );
+
+      gsap.fromTo(
+        '.cta-cathedral-wrap',
+        { y: 24 },
+        {
+          y: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: '.cta-banner', start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+        }
+      );
+    }
+  );
+
+  const progress = document.querySelector('#scroll-progress');
+  if (progress) {
+    ScrollTrigger.create({
+      trigger: 'body',
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => gsap.set(progress, { scaleX: self.progress }),
+    });
+  }
+
+  // Lightbox
+  const lightbox = document.querySelector<HTMLDialogElement>('#gallery-lightbox');
+  const lightboxImg = document.querySelector<HTMLImageElement>('#lightbox-img');
+  const lightboxCaption = document.querySelector<HTMLElement>('#lightbox-caption');
+  const lightboxClose = document.querySelector<HTMLButtonElement>('.lightbox-close');
+  let lightboxTrigger: HTMLButtonElement | null = null;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      lightboxTrigger = btn;
+      lightboxImg.src = btn.dataset.lightboxSrc ?? '';
+      lightboxImg.alt = btn.dataset.lightboxAlt ?? '';
+      lightboxCaption.textContent = btn.dataset.lightboxCaption ?? '';
+      lightbox.showModal();
+    });
+  });
+
+  const closeLightbox = () => {
+    lightbox?.close();
+    lightboxTrigger?.focus();
+  };
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  lightbox?.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeLightbox();
+  });
+
+  // News switcher
+  const siteNews = (window as unknown as { __SITE_NEWS__?: Array<{ title: string; slug: string; date: string; image: string; alt: string }> }).__SITE_NEWS__ ?? [];
+  const newsImg = document.querySelector<HTMLImageElement>('#featured-news-img');
+  const newsDate = document.querySelector<HTMLElement>('#featured-news-date');
+  const newsLink = document.querySelector<HTMLAnchorElement>('#featured-news-link');
+  const dots = document.querySelectorAll<HTMLButtonElement>('[data-news-index]');
+  const setNews = (index: number) => {
+    const item = siteNews[index];
+    if (!item || !newsImg || !newsDate || !newsLink) return;
+    newsImg.src = item.image;
+    newsImg.alt = item.alt;
+    newsDate.textContent = item.date;
+    newsLink.textContent = item.title;
+    newsLink.href = `/alejandro-barcenas/noticias/${item.slug}/`;
+    dots.forEach((d, i) => {
+      d.classList.toggle('is-active', i === index);
+      d.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
+  };
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => setNews(Number(dot.dataset.newsIndex ?? 0)));
+  });
+</script>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 680px;
+    height: 94svh;
+    max-height: 860px;
+    padding-top: 76px;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--white);
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 76% 18%;
+  }
+  .hero-wash {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7, 27, 61, 0.45) 0%, rgba(7, 27, 61, 0.55) 45%, rgba(7, 27, 61, 0.88) 100%),
+      linear-gradient(90deg, rgba(7, 27, 61, 0.86) 0%, rgba(7, 27, 61, 0.48) 55%, rgba(7, 27, 61, 0.2) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+  .hero-strokes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hero-strokes span {
+    width: 5px;
+    height: 22px;
+    border-radius: 99px;
+    background: var(--blue-secondary);
+    transform: rotate(22deg);
+  }
+  .hero h1 {
+    margin: 0 0 18px;
+    font-size: clamp(46px, 8vw, 76px);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+  .hero-script {
+    display: inline-block;
+    margin-top: -10px;
+    font-size: clamp(62px, 10.5vw, 100px);
+    line-height: 0.82;
+    color: var(--blue-secondary);
+    transform: rotate(-3deg);
+  }
+  .hero-intro {
+    max-width: 420px;
+    margin: 0 0 28px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .scroll-cue {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .mobile-down-cue {
+    align-self: center;
+    margin-top: 22px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    color: var(--white);
+    font-size: 16px;
+  }
+  .cue-dot {
+    width: 18px;
+    height: 28px;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    position: relative;
+  }
+  .cue-dot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    width: 3px;
+    height: 6px;
+    margin-left: -1.5px;
+    border-radius: 99px;
+    background: var(--white);
+    animation: cue 1.6s infinite;
+  }
+  @keyframes cue {
+    0% { transform: translateY(0); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translateY(8px); opacity: 0; }
+  }
+  .hero-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 44px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* SHARED SPLIT LAYOUT */
+  .split-grid {
+    display: grid;
+    gap: 44px;
+    align-items: center;
+  }
+  .about-lead {
+    margin: 20px 0 18px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 480px;
+  }
+  .script-quote {
+    margin: 0 0 28px;
+    font-family: "Caveat", Georgia, cursive;
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--blue);
+    max-width: 460px;
+  }
+
+  /* TILTED PHOTO FRAMES & BURST RAYS */
+  .about-visual,
+  .work-visual,
+  .collage-wrap {
+    position: relative;
+  }
+  .tilted-frame {
+    position: relative;
+    max-width: 94%;
+    margin-inline: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--navy);
+    box-shadow: var(--shadow-card);
+  }
+  .tilted-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .frame-right {
+    transform: rotate(2.5deg);
+  }
+  .frame-left {
+    transform: rotate(-2.5deg);
+  }
+  .mockup-pill {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(7, 27, 61, 0.8);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .burst-rays {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .burst-top-right {
+    top: -18px;
+    right: 10px;
+  }
+  .burst-rays span {
+    width: 4px;
+    height: 22px;
+    border-radius: 99px;
+    background: var(--blue-secondary);
+  }
+  .burst-rays span:nth-child(1) { transform: rotate(-18deg) translateY(6px); }
+  .burst-rays span:nth-child(2) { transform: rotate(10deg); height: 26px; }
+  .burst-rays span:nth-child(3) { transform: rotate(36deg) translateY(8px); }
+
+  /* MIS CAUSAS (DARK NAVY BAND) */
+  .causes-band {
+    background: var(--navy);
+    color: var(--white);
+    padding: 112px 0;
+    overflow: hidden;
+  }
+  .wave-top,
+  .wave-bottom {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    pointer-events: none;
+  }
+  .wave-top { top: -1px; }
+  .wave-bottom { bottom: -1px; }
+  .text-white { color: var(--white); }
+  .causes-desc {
+    margin: 18px 0 30px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 480px;
+  }
+  .causes-icons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .cause-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cause-icon-circle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(37, 136, 255, 0.14);
+    color: var(--white);
+  }
+  .cause-item span {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* EN LA COMUNIDAD (3-PHOTO COLLAGE) */
+  .collage {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 10px 10px 18px;
+  }
+  .collage-card {
+    padding: 0;
+    border: 6px solid var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--navy);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .collage-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .collage-card-1 { transform: rotate(-4deg); }
+  .collage-card-2 { transform: rotate(3deg) translateY(14px); }
+  .collage-card-3 { grid-column: 1 / -1; width: 68%; justify-self: center; transform: rotate(-2deg); margin-top: -12px; }
+  .collage-card:hover { transform: scale(1.03) rotate(0deg); z-index: 5; }
+
+  /* MI TRABAJO + STATS STRIP */
+  .work-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .work-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* NOTICIAS (DARK NAVY) */
+  .news-band {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .news-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .news-card-tilted {
+    width: 94%;
+    max-width: 460px;
+    margin-inline: auto;
+    padding: 14px;
+    border-radius: 22px;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--shadow-card);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+  }
+  .news-card-tilted:hover {
+    transform: rotate(0deg);
+  }
+  .news-card-img {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .news-card-img img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .news-card-body {
+    padding: 16px 8px 6px;
+  }
+  .news-card-body time {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+  }
+  .news-card-body h3 {
+    margin: 6px 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .news-card-body p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .news-dots {
+    display: flex;
+    gap: 8px;
+  }
+  .news-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .news-dot.is-active {
+    width: 24px;
+    background: var(--blue-secondary);
+  }
+
+  /* CTA BANNER AZUL */
+  .cta-banner {
+    position: relative;
+    padding: 84px 0 96px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0b59eb 0%, #146ef6 55%, #2383ff 100%);
+    color: var(--white);
+    text-align: left;
+  }
+  .cta-beam {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(148deg, rgba(255, 255, 255, 0) 48%, rgba(45, 146, 255, 0.32) 48.2%, rgba(45, 146, 255, 0) 90%);
+    pointer-events: none;
+  }
+  .cta-cathedral-wrap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 68%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 35%, #000 72%), linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 35%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 35%, #000 72%), linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 35%, #000 100%);
+    mask-composite: intersect;
+  }
+  .cta-cathedral-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    filter: grayscale(100%) contrast(1.25) brightness(0.95);
+    mix-blend-mode: multiply;
+    opacity: 0.36;
+  }
+  .cta-cathedral-tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(11, 89, 235, 0.55), rgba(7, 27, 61, 0.35));
+    mix-blend-mode: color;
+  }
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cta-headline-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 28px;
+  }
+  .cta-plane-trail {
+    position: absolute;
+    right: -54px;
+    top: 26px;
+    width: 96px;
+    height: auto;
+    pointer-events: none;
+  }
+  .cta-banner h2 {
+    margin: 0;
+    font-size: clamp(40px, 6.2vw, 66px);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+  }
+  .cta-script {
+    display: inline-block;
+    margin-top: -6px;
+    color: rgba(173, 219, 255, 0.95);
+    font-size: clamp(56px, 8.6vw, 94px);
+    line-height: 0.85;
+    transform: rotate(-4deg);
+  }
+  .cta-btn {
+    box-shadow: 0 12px 28px rgba(7, 27, 61, 0.18);
+  }
+  .cta-bottom-curve {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 22px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    max-width: min(92vw, 920px);
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: var(--shadow);
+  }
+  .lightbox::backdrop {
+    background: rgba(7, 27, 61, 0.84);
+    backdrop-filter: blur(6px);
+  }
+  .lightbox-inner {
+    position: relative;
+    padding: 16px;
+  }
+  .lightbox-inner img {
+    max-height: 76vh;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .lightbox-inner p {
+    margin: 12px 4px 4px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(7, 27, 61, 0.88);
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-top: 82px;
+    }
+    .hero-photo {
+      object-position: center 20%;
+    }
+    .hero-wash {
+      background:
+        linear-gradient(90deg, rgba(7, 27, 61, 0.92) 0%, rgba(7, 27, 61, 0.65) 48%, rgba(7, 27, 61, 0.25) 100%),
+        linear-gradient(180deg, rgba(7, 27, 61, 0.35) 0%, transparent 35%, rgba(7, 27, 61, 0.55) 100%);
+    }
+    .tilted-frame,
+    .news-card-tilted {
+      max-width: 100%;
+    }
+    .news-card-tilted {
+      max-width: 460px;
+    }
+    .cta-cathedral-wrap {
+      width: min(72vw, 680px);
+      height: 100%;
+    }
+    .cta-cathedral-img {
+      opacity: 0.45;
+    }
+    .cta-plane-trail {
+      right: -176px;
+      top: 44px;
+      width: 195px;
+    }
+    .scroll-cue {
+      display: inline-flex;
+    }
+    .mobile-down-cue {
+      display: none;
+    }
+    .split-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+    .causes-icons {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .hero-wave,
+    .wave-top,
+    .wave-bottom {
+      height: 64px;
+    }
+  }
+</style>

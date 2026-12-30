@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { news } from '../../data/site';
+
+export function getStaticPaths() {
+  return news.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${baseUrl}${path.replace(/^\/+/, '')}`;
+---
+<BaseLayout title={`${item.title} | Alejandro Bárcenas`} description={item.excerpt}>
+  <Navbar />
+  <main id="main-content" class="article">
+    <article class="container">
+      <a class="back" href={`${baseUrl}noticias/`}>← Todas las noticias</a>
+      <header>
+        <span class="pill-tag">{item.category}</span>
+        <h1>{item.title}</h1>
+        <time>{item.date}</time>
+      </header>
+      <img src={withBase(item.image)} alt={item.alt} loading="eager" decoding="async" />
+      <p class="excerpt">{item.excerpt}</p>
+      <p class="pending">Esta publicación está preparada para incorporar una nota completa una vez que la información oficial haya sido revisada y comprobada.</p>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .article { padding: 150px 0 100px; }
+  article.container { max-width: 860px; }
+  .back { display: inline-flex; margin-bottom: 28px; color: var(--blue); font-size: 14px; font-weight: 800; }
+  header { margin-bottom: 28px; }
+  h1 { margin: 14px 0 10px; font-size: clamp(44px, 8vw, 76px); line-height: .96; letter-spacing: -.05em; }
+  time { color: var(--muted); font-size: 13px; }
+  article > img { width: 100%; max-height: 520px; border-radius: 16px; object-fit: cover; box-shadow: var(--shadow-card); }
+  .excerpt { margin: 28px 0 12px; font-size: 20px; font-weight: 700; line-height: 1.5; }
+  .pending { max-width: 680px; color: var(--muted); line-height: 1.75; }
+</style>

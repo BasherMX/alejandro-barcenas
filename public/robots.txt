@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bashermx.github.io/alejandro-barcenas/sitemap.xml

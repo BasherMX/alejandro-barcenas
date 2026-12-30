@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { news } from '../../data/site';
+
+const baseUrl = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${baseUrl}${path.replace(/^\/+/, '')}`;
+---
+<BaseLayout title="Noticias | Alejandro Bárcenas" description="Archivo de noticias y actividades pendientes de publicación verificable.">
+  <Navbar />
+  <main id="main-content" class="archive">
+    <div class="container">
+      <span class="pill-tag">Noticias</span>
+      <h1>Archivo de publicaciones</h1>
+      <p class="intro">Próximas actualizaciones verificadas y publicadas por canales oficiales.</p>
+      <div class="grid">
+        {news.map((item) => (
+          <article class="card">
+            <a class="image" href={`${baseUrl}noticias/${item.slug}/`} aria-label={`Leer ${item.title}`}>
+              <img src={withBase(item.image)} alt={item.alt} loading="lazy" decoding="async" />
+            </a>
+            <div class="body">
+              <time>{item.date}</time>
+              <h2><a href={`${baseUrl}noticias/${item.slug}/`}>{item.title}</a></h2>
+              <p>{item.excerpt}</p>
+              <a class="read" href={`${baseUrl}noticias/${item.slug}/`}>Leer publicación →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .archive { min-height: 70vh; padding: 150px 0 100px; background: var(--paper); }
+  h1 { margin: 18px 0 12px; max-width: 760px; font-size: clamp(42px, 8vw, 76px); line-height: .96; letter-spacing: -.05em; }
+  .intro { max-width: 580px; margin: 0 0 44px; color: var(--muted); line-height: 1.7; }
+  .grid { display: grid; gap: 24px; }
+  .card { overflow: hidden; border-radius: 16px; background: var(--white); box-shadow: var(--shadow-card); }
+  .image { display: block; }
+  .image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .body { padding: 24px; }
+  time { color: var(--blue); font-size: 12px; font-weight: 800; }
+  h2 { margin: 8px 0; font-size: 24px; }
+  p { color: var(--muted); line-height: 1.6; }
+  .read { display: inline-flex; margin-top: 8px; color: var(--blue); font-size: 14px; font-weight: 800; }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout title="Términos y condiciones | Alejandro Bárcenas" description="Términos y condiciones del sitio personal de Alejandro Bárcenas.">
+  <Navbar />
+  <main id="main-content" class="legal">
+    <div class="container">
+      <h1>Términos y condiciones</h1>
+      <p>Los términos legales completos se incorporarán antes de publicar el sitio en producción, incluyendo reglas de uso y responsabilidad sobre el contenido.</p>
+      <a href="/alejandro-barcenas/">← Volver al inicio</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .legal { min-height: 60vh; padding: 150px 0 100px; }
+  h1 { margin: 0 0 18px; font-size: clamp(42px, 8vw, 72px); }
+  p { max-width: 680px; color: var(--muted); line-height: 1.75; }
+  a { display: inline-block; margin-top: 18px; color: var(--blue); font-weight: 800; }
+</style>
